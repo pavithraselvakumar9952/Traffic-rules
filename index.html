@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Traffic Violation Logger</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .top-buttons {
+            text-align: center;
+            margin: 20px;
+        }
+
+        button, .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .add-btn {
+            background-color: #198754;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .qr-btn {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+        .status-btn {
+            background-color: #fd7e14;
+            color: white;
+        }
+
+        .search-box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #343a40;
+            color: white;
+        }
+
+        img {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .unpaid {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Traffic Violation Logger</h1>
+
+    <div class="top-buttons">
+        <a href="/add" class="btn add-btn">+ Add Violation</a>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="search-box">
+
+        <form method="GET" action="/">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search Vehicle Number"
+            >
+
+            <input
+                type="date"
+                name="date"
+            >
+
+            <select name="status">
+                <option value="">All Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Unpaid">Unpaid</option>
+            </select>
+
+            <select name="type">
+                <option value="">All Violations</option>
+                <option value="No Helmet">No Helmet</option>
+                <option value="Overspeeding">Overspeeding</option>
+                <option value="Signal Jump">Signal Jump</option>
+                <option value="No Parking">No Parking</option>
+            </select>
+
+            <button type="submit">Search / Filter</button>
+
+            <a href="/" class="btn">Clear</a>
+
+        </form>
+
+    </div>
+
+
+    <!-- Violation History -->
+
+    <h2>Violation History</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Vehicle Number</th>
+            <th>Violation Type</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Fine Amount</th>
+            <th>Status</th>
+            <th>Photo</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for violation in violations %}
+
+        <tr>
+
+            <td>{{ violation.id }}</td>
+
+            <td>{{ violation.vehicle_number }}</td>
+
+            <td>{{ violation.violation_type }}</td>
+
+            <td>{{ violation.location }}</td>
+
+            <td>{{ violation.date }}</td>
+
+            <td>₹ {{ violation.fine_amount }}</td>
+
+            <td>
+
+                {% if violation.status == "Paid" %}
+                    <span class="paid">Paid</span>
+                {% else %}
+                    <span class="unpaid">Unpaid</span>
+                {% endif %}
+
+                <form
+                    method="POST"
+                    action="/update_status/{{ violation.id }}"
+                >
+
+                    {% if violation.status == "Unpaid" %}
+
+                        <input
+                            type="hidden"
+                            name="status"
+                            value="Paid"
+                        >
+
+                        <button
+                            type="submit"
+                            class="status-btn"
+                        >
+                            Mark Paid
+                        </button>
+
+                    {% else %}
+
+                        <input
+                            type="hidden"
+                            name="status"
+                            value="Unpaid"
+                        >
+
+                        <button
+                            type="submit"
+                            class="status-btn"
+                        >
+                            Mark Unpaid
+                        </button>
+
+                    {% endif %}
+
+                </form>
+
+            </td>
+
+            <td>
+
+                {% if violation.photo %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + violation.photo) }}"
+                        alt="Violation Photo"
+                    >
+
+                {% else %}
+
+                    No Photo
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a
+                    href="/edit/{{ violation.id }}"
+                    class="btn edit-btn"
+                >
+                    Edit
+                </a>
+
+                <form
+                    method="POST"
+                    action="/delete/{{ violation.id }}"
+                    style="display:inline;"
+                    onsubmit="return confirm('Delete this violation?');"
+                >
+
+                    <button
+                        type="submit"
+                        class="delete-btn"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+                <a
+                    href="/qr/{{ violation.id }}"
+                    target="_blank"
+                    class="btn qr-btn"
+                >
+                    QR Code
+                </a>
+
+                <a
+                    href="/status/{{ violation.id }}"
+                    target="_blank"
+                    class="btn"
+                >
+                    View Status
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="9">
+                No violation records found.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

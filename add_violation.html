@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Traffic Violation</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background-color: #198754;
+            color: white;
+            width: 100%;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Traffic Violation</h1>
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <label>Vehicle Number:</label>
+
+        <input
+            type="text"
+            name="vehicle_number"
+            placeholder="Example: TN01AB1234"
+            required
+        >
+
+
+        <label>Violation Type:</label>
+
+        <select
+            name="violation_type"
+            required
+        >
+
+            <option value="">
+                Select Violation
+            </option>
+
+            <option value="No Helmet">
+                No Helmet
+            </option>
+
+            <option value="Overspeeding">
+                Overspeeding
+            </option>
+
+            <option value="Signal Jump">
+                Signal Jump
+            </option>
+
+            <option value="No Parking">
+                No Parking
+            </option>
+
+        </select>
+
+
+        <label>Location:</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter Location"
+            required
+        >
+
+
+        <label>Date:</label>
+
+        <input
+            type="date"
+            name="date"
+            required
+        >
+
+
+        <label>Fine Amount:</label>
+
+        <input
+            type="number"
+            name="fine_amount"
+            placeholder="Enter Fine Amount"
+            min="0"
+            step="0.01"
+            required
+        >
+
+
+        <label>Violation Photo:</label>
+
+        <input
+            type="file"
+            name="photo"
+            accept="image/*"
+        >
+
+
+        <button
+            type="submit"
+            class="save-btn"
+        >
+            Save Violation
+        </button>
+
+    </form>
+
+
+    <a
+        href="/"
+        class="back-btn"
+    >
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+
+</html>

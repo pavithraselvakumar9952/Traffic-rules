@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Violation Status</title>
+</head>
+
+<body>
+
+    <h1>Traffic Violation Status</h1>
+
+    <hr>
+
+    <p>
+        <strong>Vehicle Number:</strong>
+        {{ violation.vehicle_number }}
+    </p>
+
+    <p>
+        <strong>Violation Type:</strong>
+        {{ violation.violation_type }}
+    </p>
+
+    <p>
+        <strong>Location:</strong>
+        {{ violation.location }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ violation.date }}
+    </p>
+
+    <p>
+        <strong>Fine Amount:</strong>
+        ₹ {{ violation.fine_amount }}
+    </p>
+
+    <p>
+        <strong>Payment Status:</strong>
+
+        {% if violation.status == "Paid" %}
+
+            <span style="color: green;">
+                PAID
+            </span>
+
+        {% else %}
+
+            <span style="color: red;">
+                UNPAID
+            </span>
+
+        {% endif %}
+
+    </p>
+
+    {% if violation.photo %}
+
+        <p>
+            <strong>Violation Photo:</strong>
+        </p>
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + violation.photo) }}"
+            width="300">
+
+    {% endif %}
+
+    <hr>
+
+    <p>
+        This page shows the public status of the traffic violation.
+    </p>
+
+    <a href="/">
+        Back to Home
+    </a>
+
+</body>
+</html>

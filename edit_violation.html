@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Traffic Violation</title>
+</head>
+
+<body>
+
+    <h1>Edit Traffic Violation</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Vehicle Number:</label><br>
+        <input type="text"
+               name="vehicle_number"
+               value="{{ violation.vehicle_number }}"
+               required>
+        <br><br>
+
+        <label>Violation Type:</label><br>
+
+        <select name="violation_type" required>
+
+            <option value="No Helmet"
+                {% if violation.violation_type == "No Helmet" %}selected{% endif %}>
+                No Helmet
+            </option>
+
+            <option value="Overspeeding"
+                {% if violation.violation_type == "Overspeeding" %}selected{% endif %}>
+                Overspeeding
+            </option>
+
+            <option value="Signal Jump"
+                {% if violation.violation_type == "Signal Jump" %}selected{% endif %}>
+                Signal Jump
+            </option>
+
+            <option value="No Parking"
+                {% if violation.violation_type == "No Parking" %}selected{% endif %}>
+                No Parking
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label>Location:</label><br>
+        <input type="text"
+               name="location"
+               value="{{ violation.location }}"
+               required>
+        <br><br>
+
+        <label>Date:</label><br>
+        <input type="date"
+               name="date"
+               value="{{ violation.date }}"
+               required>
+        <br><br>
+
+        <label>Fine Amount:</label><br>
+        <input type="number"
+               name="fine_amount"
+               value="{{ violation.fine_amount }}"
+               step="0.01"
+               required>
+        <br><br>
+
+        <label>Change Photo:</label><br>
+        <input type="file"
+               name="photo"
+               accept="image/*">
+        <br><br>
+
+        {% if violation.photo %}
+
+            <p>Current Photo:</p>
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + violation.photo) }}"
+                width="200">
+
+            <br><br>
+
+        {% endif %}
+
+        <button type="submit">
+            Update Violation
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/">
+        <button>Back to Home</button>
+    </a>
+
+</body>
+</html>
